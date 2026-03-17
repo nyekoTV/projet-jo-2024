@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebApp JO Paris 2024 - 4 sections interactives</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">WebApp pédagogique</p>
+      <h1>JO Paris 2024 - Sections interactives</h1>
+      <p class="subtitle">
+        Une WebApp en 4 sections : infographie, dashboard, récit immersif et rapport d'innovations.
+      </p>
+
+      <nav class="navbar" aria-label="Navigation principale">
+        <a href="#accueil">Accueil</a>
+        <a href="#section1">Infographie</a>
+        <a href="#section2">Dashboard</a>
+        <a href="#section3">Récit immersif</a>
+        <a href="#section4">Innovations</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="section-tag">Projet étudiant</p>
+          <h2>4 exercices transformés en vraie WebApp interactive</h2>
+          <p>
+            Cette version ne se contente pas d'afficher du texte. Chaque exercice devient une section
+            visuelle avec interactions JavaScript, filtres, animations et navigation claire.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#section1">Voir les sections</a>
+            <a class="btn btn-outline" href="#section2">Aller au dashboard</a>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <h3>Contenu de la WebApp</h3>
+          <ul>
+            <li>Section 1 : infographie interactive</li>
+            <li>Section 2 : dashboard filtrable</li>
+            <li>Section 3 : récit immersif au scroll</li>
+            <li>Section 4 : rapport d'innovations filtrable</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="section1" class="app-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Section 1</p>
+          <h2>Infographie interactive de l'écosystème JO</h2>
+          <p>
+            Explore les acteurs de l'écosystème olympique via des cartes interactives, des sous-thèmes
+            et un panneau de détails au clic.
+          </p>
+        </div>
+
+        <div class="subtheme-tabs" role="tablist" aria-label="Sous-thèmes de l'écosystème JO">
+          <button class="tab-btn active" data-theme="gouvernance">Gouvernance</button>
+          <button class="tab-btn" data-theme="sport">Sport</button>
+          <button class="tab-btn" data-theme="public">Public & partenaires</button>
+        </div>
+
+        <div class="ecosystem-layout">
+          <div class="ecosystem-grid" id="ecosystemGrid"></div>
+
+          <aside class="detail-panel" id="detailPanel" aria-live="polite">
+            <h3 id="detailTitle">Sélectionnez un acteur</h3>
+            <p id="detailText">
+              Cliquez sur une carte pour afficher ses missions, son rôle et ses liens avec les autres acteurs.
+            </p>
+            <ul id="detailList"></ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="section2" class="app-section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Section 2</p>
+          <h2>Dashboard des performances des athlètes</h2>
+          <p>
+            Utilise les filtres pour changer les données. Clique sur une barre pour afficher
+            le détail d'une performance.
+          </p>
+        </div>
+
+        <div class="filters">
+          <label>
+            Épreuve
+            <select id="eventFilter">
+              <option value="all">Toutes</option>
+            </select>
+          </label>
+
+          <label>
+            Compétition
+            <select id="competitionFilter">
+              <option value="all">Toutes</option>
+            </select>
+          </label>
+
+          <label>
+            Période
+            <select id="periodFilter">
+              <option value="all">Toutes</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dashboard-layout">
+          <div class="chart-card">
+            <h3>Performance par athlète</h3>
+            <div id="barChart" class="bar-chart" aria-label="Graphique de performances"></div>
+          </div>
+
+          <aside class="detail-panel">
+            <h3>Détail sélectionné</h3>
+            <p id="athleteDetail">Clique sur une barre pour voir le détail.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="section3" class="app-section story-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Section 3</p>
+          <h2>Récit immersif — Héritage olympique</h2>
+          <p>
+            Défile vers le bas : les blocs apparaissent progressivement pour raconter l'héritage
+            sportif, territorial et social des JO.
+          </p>
+        </div>
+
+        <div class="storyline">
+          <article class="story-step reveal">
+            <div class="story-visual map-block">
+              <span>Carte du territoire</span>
+            </div>
+            <div class="story-content">
+              <h3>Un événement ancré dans le territoire</h3>
+              <p>
+                Les sites olympiques réorganisent l'espace urbain et améliorent les liaisons entre les lieux
+                sportifs, culturels et résidentiels.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-step reveal">
+            <div class="story-visual before-after">
+              <div>Avant</div>
+              <div>Après</div>
+            </div>
+            <div class="story-content">
+              <h3>Transformation avant / après</h3>
+              <p>
+                De nouveaux usages émergent : équipements modernisés, espaces reconvertis et attractivité
+                renforcée pour les habitants et les visiteurs.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-step reveal">
+            <div class="story-visual quote-block">
+              <blockquote>
+                “L'héritage olympique ne se mesure pas seulement en médailles, mais en impact durable.”
+              </blockquote>
+            </div>
+            <div class="story-content">
+              <h3>Transmission et mémoire</h3>
+              <p>
+                Le récit met en avant les valeurs de dépassement, d'inclusion et de transmission entre
+                générations.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-step reveal">
+            <div class="story-visual legacy-block">
+              <span>Impact social & écologique</span>
+            </div>
+            <div class="story-content">
+              <h3>Un héritage multiple</h3>
+              <p>
+                Les JO laissent une empreinte sur les transports, l'accessibilité, les infrastructures
+                et l'image du territoire.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="section4" class="app-section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Section 4</p>
+          <h2>Rapport sur les innovations technologiques</h2>
+          <p>
+            Filtre les catégories pour comparer les innovations. Les jauges et le radar montrent leur impact.
+          </p>
+        </div>
+
+        <div class="category-filters" id="innovationFilters">
+          <button class="filter-btn active" data-category="all">Toutes</button>
+          <button class="filter-btn" data-category="sécurité">Sécurité</button>
+          <button class="filter-btn" data-category="diffusion">Diffusion</button>
+          <button class="filter-btn" data-category="infrastructures">Infrastructures</button>
+          <button class="filter-btn" data-category="transport">Transport</button>
+          <button class="filter-btn" data-category="data">Data & analyse</button>
+        </div>
+
+        <div class="innovation-layout">
+          <div>
+            <div class="innovation-grid" id="innovationGrid"></div>
+          </div>
+
+          <aside class="visual-card">
+            <h3>Visualisations d'impact</h3>
+
+            <div class="gauge-list" id="gauges"></div>
+
+            <div class="radar-card">
+              <h4>Graphique radar</h4>
+              <canvas id="radarCanvas" width="320" height="320" aria-label="Graphique radar"></canvas>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Projet pédagogique - WebApp interactive inspirée des JO Paris 2024</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
